@@ -1,0 +1,22 @@
+python
+java
+c++
+sql
+mysql
+postgresql
+flask
+django
+fastapi
+html
+css
+javascript
+git
+github
+docker
+aws
+machine learning
+data analysis
+pandas
+numpy
+scikit-learn
+nlp

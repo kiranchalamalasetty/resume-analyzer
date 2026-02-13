@@ -1,0 +1,5 @@
+flask
+pdfplumber
+spacy
+scikit-learn
+regex

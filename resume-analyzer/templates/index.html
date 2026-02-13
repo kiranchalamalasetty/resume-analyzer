@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+<div class="container">
+
+<h1>🚀 Resume Analyzer & Job Matcher</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    <label>Upload Resume (PDF)</label><br>
+    <input type="file" name="resume" required><br><br>
+
+    <label>Job Description</label><br>
+    <textarea name="job_description" rows="8" placeholder="Paste job description here..." required></textarea><br>
+
+    <button type="submit">Analyze Resume</button>
+</form>
+
+{% if result %}
+<div class="result-box">
+
+    <h2>Match Result</h2>
+
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar"style="width: {{ result.match_percentage }}%;">
+            {{ result.match_percentage }}%
+        </div>
+    </div>
+
+    <h3>✅ Matched Skills</h3>
+    <div class="skills">
+        {% for skill in result.matched_skills %}
+            <span class="badge matched">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+    <h3>❌ Missing Skills</h3>
+    <div class="skills">
+        {% for skill in result.missing_skills %}
+            <span class="badge missing">{{ skill }}</span>
+        {% endfor %}
+    </div>
+
+</div>
+{% endif %}
+
+</div>
+</body>
+</html>
